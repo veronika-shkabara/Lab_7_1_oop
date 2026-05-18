@@ -88,6 +88,18 @@ int main()
     cout << "Enter student score: ";
     cin >> score;
 
+    // Перевірка правильності балів те чого не було
+    if (score < 0 || score > 100)
+    {
+        cout << "Error: score must be between 0 and 100!" << endl;
+
+        delete teacher;
+        delete head;
+        delete dean;
+
+        return 1;
+    }
+
     teacher->handleRequest(score);
 
     delete teacher;
